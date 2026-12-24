@@ -2,6 +2,14 @@ name: Update GitAscii
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gitascii.json'
+      - '.github/workflows/gitascii.yml'
+  schedule:
+    - cron: '0 0 * * *'
 
 permissions:
   contents: write
@@ -15,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate and Publish GitAscii SVGs
         uses: Igorcbraz/GitAscii/action@main
         with:
