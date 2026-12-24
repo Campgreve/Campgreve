@@ -3,4 +3,3 @@
   <source media="(prefers-color-scheme: light)" srcset="light_mode.svg" />
   <img alt="Campgreve's GitHub profile" src="dark_mode.svg" />
 </picture>
-
